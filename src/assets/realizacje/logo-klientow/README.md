@@ -38,3 +38,9 @@ Data: 20.10.2026. Każdy plik jednobarwny, `fill="currentColor"`, ciasny viewBox
 - W lockupie: `fit={{ h: 939 * .325 / 520, base: 743 / 939 }}` (x-height Igora = x-height mioduszewsky, 0,325 wysokości wideo, jak eskapizm; linia bazowa na linii bazowej).
 - Oryginalne kolory: napis niebieski `rgb(21, 51, 245)` (`#1533F5`), kropka cyjan `rgb(56, 200, 245)` (`#38C8F5`); na ciemnym pasku podstron napis biały.
 - Weryfikacja: nakładka na zrzut z igorgrabowski.com (4x), IoU 0,958 (krawędzie wygładzania), różnica proporcji 0,5% z zaokrąglania pozycji liter przy 18 px.
+
+## gadam.svg
+
+- Źródło: napis z pierwszego ekranu gadampoangielsku.pl („GADAM” krojem Anton, „PO ANGIELSKU” krojem Alfa Slab One). Strona nie ma pliku logo, nazwa jest składana tekstem.
+- Metoda (29.11.2026): tekst na ścieżki z plików Anton-Regular.ttf i AlfaSlabOne-Regular.ttf (Google Fonts, OFL), opentype.js. W lockupie oba słowa w jednej linii, wysokość wersalików obu krojów wyrównana do 300 jednostek, odstęp 0,26 wysokości.
+- viewBox `0 0 W 300`, linia bazowa na dole (`base: 1`).

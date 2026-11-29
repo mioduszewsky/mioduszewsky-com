@@ -1,7 +1,7 @@
 // Pętla „Następna realizacja” (decyzja Kacpra 20.10.2026), jedno źródło dla wszystkich case'ów.
 // GlassStone (nowy case 22.11.2026, EN od 25.11.2026) skrajnie z lewej, na froncie wachlarza eskapizm i Cannversity
 // (decyzja Kacpra 25.11 07:00: „GlassStone daj do lewej i na froncie zostaw eskapizm i Cannversity”).
-// PL i EN: GlassStone → eskapizm → Cannversity → Igor Grabowski → GlassStone.
+// PL i EN: GlassStone → eskapizm → Cannversity → Igor Grabowski → Gadam po angielsku → GlassStone.
 // Ta sama kolejność kart na stronie zbiorczej (CaseIndex czyta caseOrder).
 import type { Locale } from '../i18n/site';
 
@@ -12,6 +12,8 @@ export const caseOrder: Case[] = [
   { slug: 'eskapizm', name: 'eskapizm', locales: ['pl', 'en'] },
   { slug: 'cannversity', name: 'Cannversity', locales: ['pl', 'en'] },
   { slug: 'igor-grabowski', name: 'Igor Grabowski', locales: ['pl', 'en'] },
+  // Gadam po angielsku (case 29.11.2026): skrajnie z prawej, za Igorem; kolejność pozostałych bez zmian (propozycja Sławka, do decyzji Kacpra).
+  { slug: 'gadam-po-angielsku', name: 'Gadam po angielsku', locales: ['pl', 'en'] },
 ];
 
 export const caseHref = (slug: string, locale: Locale) => (locale === 'pl' ? `/pl/realizacje/${slug}/` : `/work/${slug}/`);

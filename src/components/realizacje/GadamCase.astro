@@ -1,0 +1,700 @@
+---
+// Case study Gadam po angielsku, PL i EN (zlecenie Fincha 28.11.2026).
+// Strony: src/pages/pl/realizacje/gadam-po-angielsku.astro i src/pages/work/gadam-po-angielsku.astro, obie tylko wołają ten komponent.
+// Ta sama rodzina co GlassStone, eskapizm, Cannversity i Igor: rama mioduszewsky (lockup, menu, stopka), w środku kolor i krój klienta.
+// Gadam: pomarańcz #F04E23, krem, tusz i cztery kolory lekcji z gadampoangielsku.pl, kroje Anton, Alfa Slab One i DM Sans (OFL, public/fonts/gadam).
+// Znak case'u: żółty dymek z nazwy szkoły („Hello!” na stronie Justyny) niesie tu jeden fakt, „4 dni”.
+// Treść: docs/case-studies/gadam-po-angielsku/COPY.md (Drive), każde zdanie ze źródłem w FAKTY.md obok. EN pisany po angielsku na tych samych faktach.
+// Ujęcia: żywa strona, tylko odczyt, analityka odcięta, baner cookies sprawdzony liczbą. Skrypty: ~/zrzuty-agentow/2026-11-28-case-gadam/skrypty.
+import VariantLayout from '../../layouts/VariantLayout.astro';
+import CaseLockup from './CaseLockup.astro';
+import BrandFooter from '../BrandFooter.astro';
+import ExtArrow from './ExtArrow.astro';
+import { nextCase } from '../../content/realizacje-kolejnosc';
+
+interface Props { locale: 'pl' | 'en' }
+const { locale } = Astro.props;
+const pl = locale === 'pl';
+const slug = 'gadam-po-angielsku';
+const next = nextCase(slug, locale);
+const url = 'https://mioduszewsky.com' + (pl ? `/pl/realizacje/${slug}/` : `/work/${slug}/`);
+const dir = '/case/gadam';
+
+// Tekst ciągły: krótkie spójniki i przyimki przyklejone do następnego słowa, dwa ostatnie słowa razem (bez sierot).
+const KROTKIE = /(^|[\s(„;])(a|i|o|u|w|z|na|do|od|po|za|ze|we|A|I|O|U|W|Z|Na|Do|Od|Po|Za|Ze|We) /g;
+const KROTKIE_EN = /(^|[\s("“;])(a|an|A|An|I|in|on|of|to|at|by) /g;
+const P = (t: string) => {
+  let x = t.trim();
+  const K = pl ? KROTKIE : KROTKIE_EN;
+  x = x.replace(K, '$1$2&nbsp;').replace(K, '$1$2&nbsp;');
+  const i = x.lastIndexOf(' '); if (i > 0) x = x.slice(0, i) + '&nbsp;' + x.slice(i + 1);
+  return x;
+};
+// Nagłówki: linie ustawione ręcznie; *słowo* = krój Alfa Slab One (tak jak na stronie Justyny jedno słowo nagłówka jest w drugim kroju).
+// Na telefonie linie łamią się zwykle (text-wrap: balance), bo ręczne linie komputera się tam nie mieszczą.
+const EM = (t: string) => t.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+const H = (linie: string[]) => linie.map((l) => `<span class="ln">${EM(l)}</span>`).join(' ');
+const plain = (linie: string[]) => linie.join(' ').replace(/\*/g, '');
+
+type Pas = { k: string; il: string; n: string; h: string };
+
+const T = pl ? {
+  title: 'Gadam po angielsku: strona szkoły angielskiego w 4 dni · mioduszewsky',
+  description: 'Justyna uczy angielskiego online. W cztery dni zrobiłem jej stronę: pięć wersji na roboczo, rysunki z jej zdjęcia, zapis na lekcję próbną w kalendarzu Google i osobny układ na telefon.',
+  skip: 'Przejdź do treści', homeHref: '/pl/', alt: `/work/${slug}/`, pause: 'Zatrzymaj nagranie',
+  live: 'https://www.gadampoangielsku.pl/?utm_source=mioduszewsky&utm_medium=realizacje&utm_campaign=case-gadam', liveTxt: 'Zobacz gadampoangielsku.pl',
+  contact: '/pl/kontakt/?utm_source=realizacje&utm_content=gadam#ctForm',
+  metka: 'Szkoła angielskiego online',
+  dymek: '4 dni',
+  h1: 'Gadam po angielsku: Justyna uczy angielskiego online. W cztery dni zrobiłem jej stronę, od pierwszych szkiców do zapisów na lekcję próbną.',
+  zdanie: 'Justyna uczy angielskiego online. W cztery dni zrobiłem jej stronę: od pierwszych szkiców do zapisów na lekcję próbną.',
+  wiersze: [
+    ['Projekt', 'Pięć wersji na roboczo, jedna wybrana, z rysunkami Justyny z jej zdjęcia'],
+    ['Zapis', 'Kalendarz Google otwiera się na stronie, z każdego przycisku'],
+    ['Telefon', 'Osobny układ, PageSpeed 98 na 100'],
+  ] as [string, string][],
+  stronaAlt: 'Nagranie gadampoangielsku.pl: pomarańczowy pierwszy ekran z napisem „Gadam po angielsku” i żółtym dymkiem z powitaniem, przewijanie przez rysunek Justyny w wianku i jej zdjęcie do czterech kolorowych kafli lekcji.',
+  s2k: 'Punkt wyjścia', s2h: ['Justyna miała już stronę.', 'Zrobiła ją *sama.*'],
+  s2p: [
+    'We wrześniu postawiła ją w Astro, a ja zrobiłem wtedy przegląd: poprawki błędów i pierwszy ekran na telefonie. Strona działała, ale Justyna chciała innej i nie puściła na nią żadnej reklamy.',
+    'W listopadzie zaczęliśmy od zera. Teksty zostały jej: w większości to słowa z tamtej strony.',
+  ],
+  przedAlt: 'Pierwszy ekran strony z września: żółte tło, przekreślone zdanie „Sorry, my English is not very good.” i hasło „Zdanie, którego już nie musisz mówić”.',
+  przedCap: 'Strona z września, pierwszy ekran.',
+  s3k: '25 listopada', s3h: ['Najpierw pięć wersji', '*na roboczo.*'],
+  s3p: 'Trzy różne kierunki: pomarańcz z dymkami, zieleń ze zdjęciem i żółty z rysowaną postacią. Pierwszy poszedł dalej, w dwóch kolejnych rundach, a rysowana postać przeszła do niego z żółtego. Na stronę trafiła wersja A3.',
+  wersje: [['a', 'A', 'pomarańcz z dymkami'], ['b', 'B', 'zieleń ze zdjęciem'], ['c', 'C', 'żółty z postacią'], ['a2', 'A2', 'druga runda A'], ['a3', 'A3', 'na stronie']] as [string, string, string][],
+  wersjaAlt: (n: string, o: string) => `Wersja ${n}, pierwszy ekran: ${o}.`,
+  s4k: 'Rysunki', s4h: ['Justyna na rysunkach,', 'w czterech *pozach.*'],
+  s4p: 'Postać powstała z jej zdjęcia w wianku, w generatorze obrazów. Każdy rodzaj lekcji ma swój kolor i swoją pozę.',
+  pasy: [
+    { k: 'blue', il: 'talk', n: '01 · Daily English', h: 'Na co dzień' },
+    { k: 'yellow', il: 'laptop', n: '02 · Business English', h: 'W pracy' },
+    { k: 'red', il: 'travel', n: '03 · Travel English', h: 'W podróży' },
+    { k: 'green', il: 'hero', n: '04 · Exams', h: 'Do egzaminu' },
+  ] as Pas[],
+  pasyLabel: 'Cztery rodzaje lekcji i cztery pozy rysowanej Justyny w wianku: z kubkiem, przy laptopie, w podróży i ze śmiechem.',
+  jakP: 'Niżej, w „Jak uczę”, trzy karty na cały ekran nakładają się jedna na drugą przy przewijaniu.',
+  jakAlt: 'Nagranie sekcji „Jak uczę”: żółta karta „Mówisz od pierwszej minuty”, na nią wjeżdża niebieska „Plan pod Twoje cele”, potem zielona „Wiem, jak to jest się uczyć”, każda z rysunkiem Justyny.',
+  jakCap: '„Jak uczę”: trzy karty przy przewijaniu.',
+  s5k: 'Szczegóły', s5h: ['Opinie jako wiadomości,', 'zadanie z jednym słowem', 'i *mem* w FAQ.'],
+  s5rows: [
+    ['Opinie', '8 opinii uczniów w dymkach, jak wiadomości. Angielskie mają przycisk „Zobacz tłumaczenie”.'],
+    ['Zadanie', '„I ___ English.” Odwiedzający wybiera słowo, Justyna odpowiada w dymku, a pod spodem jest przycisk do kalendarza.'],
+    ['Mem', 'Pod pytaniem „Jak szybko zobaczę efekty?” w FAQ jest schowany mem z psami.'],
+  ] as [string, string][],
+  zadanieAlt: 'Nagranie zadania na końcu strony: zdanie „I ___ English.” i trzy słowa do wyboru, po kliknięciu złego i dobrego słowa rysowana Justyna odpowiada w dymku.',
+  zadanieCap: 'Zadanie na końcu strony: wybór słowa i odpowiedź Justyny.',
+  opinieAlt: 'Sekcja „Oni już gadają”: trzy opinie w kolorowych dymkach, niebieskim, żółtym i zielonym, z imieniem pod każdym; pod środkową przełącznik tłumaczenia.',
+  opinieCap: 'Opinie w dymkach. Środkowa po kliknięciu „Zobacz tłumaczenie”.',
+  s6k: 'Zapis', s6h: ['Lekcję próbną umawia się', 'bez wychodzenia *ze strony.*'],
+  s6p: [
+    'Każdy przycisk zapisu otwiera kalendarz Google Justyny w okienku na stronie. Takich miejsc jest 14, od paska u góry po zadanie na końcu.',
+    'Odwiedzający wybiera termin 30-minutowej lekcji za 0 zł i podaje imię oraz e-mail. Justyna dostaje termin w swoim kalendarzu.',
+  ],
+  kalAlt: 'Góra okienka „Wybierz termin lekcji próbnej” na stronie: opis „30 minut na Google Meet, bez opłaty i bez zobowiązań”, pod nim kalendarz Google ze zdjęciem Justyny i nazwą „Bezpłatna lekcja próbna | Gadam po angielsku”, w rogu przycisk Zamknij.',
+  kalCap: 'Góra okienka z kalendarzem Google Justyny.',
+  s7k: 'Telefon', s7h: ['Telefon ma', '*własny* układ.'],
+  s7p: [
+    '„GADAM” idzie na całą szerokość, dymek siada na literze M, a przycisk zapisu stoi nad paskiem Safari.',
+    'Zaraz po pierwszym ekranie jest treść, a mała Justyna wychyla się z boku i w dymku zaprasza na lekcję próbną.',
+    'Spójniki „i”, „w”, „z” nie zostają na końcu linii.',
+  ],
+  tel: [['hero', 'Pierwszy ekran.', 'Pierwszy ekran w telefonie: „GADAM po angielsku” na całą szerokość, żółty dymek z powitaniem na literze M i czarny przycisk „Umów bezpłatną lekcję” na dole.'],
+    ['dymek', 'Zaproszenie w dymku.', 'Drugi ekran w telefonie: nagłówek „Zaczynamy tam, gdzie teraz jesteś”, pod tekstem mała rysowana Justyna z lewej i kremowy dymek z zaproszeniem na lekcję próbną.'],
+    ['lekcje', 'Lekcje jedna pod drugą.', 'Sekcja „Moje lekcje” w telefonie: kolorowe karty lekcji jedna pod drugą, każda z opisem i rysunkiem Justyny.']] as [string, string, string][],
+  s8h: ['Szybkość, zgody', 'i *podstrony.*'],
+  s8rows: [
+    ['Szybkość', 'PageSpeed na telefonie: wydajność 98 (mediana z 5 pomiarów, 29.11.2026), dostępność 97, dobre praktyki i SEO po 100.'],
+    ['Zgody', 'Przed zgodą nic nie śledzi. Analityka i Piksel Meta ładują się dopiero po osobnej zgodzie.'],
+    ['Podstrony', 'Polityka, regulamin i własna strona 404 mają ten sam wygląd co strona główna.'],
+    ['Konta', 'Repo, domena i kalendarz są Justyny. Zmiana wchodzi na żywo około minuty po zapisie.'],
+  ] as [string, string][],
+  endH: ['Masz stronę, na którą', 'nie chcesz wysyłać *ludzi?*'],
+  endP: 'W 15 minut bezpłatnej rozmowy powiem Ci, co zmieniłbym najpierw.',
+  btn: 'Umów 15 minut', nextK: 'Następna realizacja',
+  ldH: 'Gadam po angielsku: strona szkoły angielskiego online w 4 dni',
+  ldAbout: 'Strona gadampoangielsku.pl: projekt od zera, rysunki Justyny z jej zdjęcia, zapis na lekcję próbną w kalendarzu Google, osobny układ na telefon',
+} : {
+  title: 'Gadam po angielsku: an English school website in 4 days · mioduszewsky',
+  description: 'Justyna teaches English online. I built her website in four days: five rough versions, drawings made from her photo, trial lesson booking in Google Calendar and a separate phone layout.',
+  skip: 'Skip to content', homeHref: '/', alt: `/pl/realizacje/${slug}/`, pause: 'Pause recording',
+  live: 'https://www.gadampoangielsku.pl/?utm_source=mioduszewsky&utm_medium=work&utm_campaign=case-gadam', liveTxt: 'Visit gadampoangielsku.pl',
+  contact: '/contact/?utm_source=work&utm_content=gadam#ctForm',
+  metka: 'Online English school',
+  dymek: '4 days',
+  h1: 'Gadam po angielsku: Justyna teaches English online. I built her website in four days, from the first sketches to bookings for a trial lesson.',
+  zdanie: 'Justyna teaches English online. I built her website in four days, from the first sketches to bookings for a trial lesson.',
+  wiersze: [
+    ['Design', 'Five rough versions, one picked, with drawings of Justyna made from her photo'],
+    ['Booking', 'Google Calendar opens right on the page, from every button'],
+    ['Phone', 'Its own layout, PageSpeed 98 out of 100'],
+  ] as [string, string][],
+  stronaAlt: 'Screen recording of gadampoangielsku.pl, in Polish: an orange first screen with “Gadam po angielsku” (I speak English) and a yellow speech bubble with a greeting, then a scroll past a drawing of Justyna in a flower crown and her photo, down to four colorful lesson tiles.',
+  s2k: 'Starting point', s2h: ['Justyna already had a site.', 'She built it *herself.*'],
+  s2p: [
+    'She put it together in Astro in September, and I gave it a review back then: bug fixes and the first screen on phones. It worked, but Justyna wanted a different one and never ran a single ad to it.',
+    'In November we started from scratch. The copy stayed hers: most of it comes from that first site.',
+  ],
+  przedAlt: 'First screen of the September site, in Polish: a yellow background, the sentence “Sorry, my English is not very good.” crossed out, and the line “A sentence you no longer have to say”.',
+  przedCap: 'The September site, first screen.',
+  s3k: 'November 25', s3h: ['Five rough versions', 'came *first.*'],
+  s3p: 'Three different directions to begin with: orange with speech bubbles, green with a photo, and yellow with a drawn character. The first one went through two more rounds, and the drawn character moved over from the yellow one. Version A3 is the one that went live.',
+  wersje: [['a', 'A', 'orange with speech bubbles'], ['b', 'B', 'green with a photo'], ['c', 'C', 'yellow with a character'], ['a2', 'A2', 'second round of A'], ['a3', 'A3', 'the live one']] as [string, string, string][],
+  wersjaAlt: (n: string, o: string) => `Version ${n}, first screen, in Polish: ${o}.`,
+  s4k: 'Drawings', s4h: ['Justyna, drawn', 'in four *poses.*'],
+  s4p: 'The character comes from a photo of her in a flower crown, made with an image generator. Each type of lesson gets its own color and its own pose.',
+  pasy: [
+    { k: 'blue', il: 'talk', n: '01 · Daily English', h: 'Everyday' },
+    { k: 'yellow', il: 'laptop', n: '02 · Business English', h: 'At work' },
+    { k: 'red', il: 'travel', n: '03 · Travel English', h: 'On the road' },
+    { k: 'green', il: 'hero', n: '04 · Exams', h: 'For exams' },
+  ] as Pas[],
+  pasyLabel: 'Four types of lessons and four poses of the drawn Justyna in a flower crown: with a mug, at a laptop, traveling, and laughing.',
+  jakP: 'Further down, in “Jak uczę” (How I teach), three full-screen cards stack on top of each other as you scroll.',
+  jakAlt: 'Screen recording of the “Jak uczę” (How I teach) section, in Polish: a yellow card, then a blue one sliding over it, then a green one, each with a drawing of Justyna.',
+  jakCap: '“How I teach”: three cards stack as you scroll.',
+  s5k: 'Details', s5h: ['Reviews as messages,', 'a one-word exercise', 'and a *meme* in the FAQ.'],
+  s5rows: [
+    ['Reviews', 'Eight student reviews in speech bubbles, like text messages. The English ones have a “Zobacz tłumaczenie” (See translation) button.'],
+    ['Exercise', '“I ___ English.” You pick a word, Justyna answers in a speech bubble, and the booking button sits right below.'],
+    ['Meme', 'Under “How soon will I see results?” in the FAQ, there\'s a hidden dog meme.'],
+  ] as [string, string][],
+  zadanieAlt: 'Screen recording of the exercise at the end of the page: the sentence “I ___ English.” with three words to choose from. After a wrong and then a right pick, the drawn Justyna answers in a speech bubble.',
+  zadanieCap: 'The exercise at the end of the page: pick a word, get Justyna\'s answer.',
+  opinieAlt: 'The reviews section, in Polish: three reviews in colorful speech bubbles, blue, yellow and green, each with a first name below, and a translation toggle under the middle one.',
+  opinieCap: 'Reviews in speech bubbles. The middle one is shown after “See translation”.',
+  s6k: 'Booking', s6h: ['Book a trial lesson', 'without leaving *the page.*'],
+  s6p: [
+    'Every booking button opens Justyna\'s Google Calendar in a pop-up on the page. There are 14 of them, from the top bar to the exercise at the end.',
+    'You pick a slot for a free 30-minute lesson and leave your name and email. It lands in Justyna\'s calendar.',
+  ],
+  kalAlt: 'The top of the “Pick a time for your trial lesson” pop-up, in Polish: a line saying 30 minutes on Google Meet, free and with no strings attached, then Google Calendar with Justyna\'s photo and the event name, and a Close button in the corner.',
+  kalCap: 'The top of the pop-up with Justyna\'s Google Calendar.',
+  s7k: 'Phone', s7h: ['The phone gets', 'its *own* layout.'],
+  s7p: [
+    '“GADAM” runs edge to edge, the speech bubble sits on the letter M, and the booking button stays above Safari\'s toolbar.',
+    'Right after the first screen there\'s content, and a small Justyna leans in from the side, inviting you to a trial lesson in a speech bubble.',
+    'One-letter Polish words like “i”, “w” and “z” never hang at the end of a line.',
+  ],
+  tel: [['hero', 'First screen.', 'First screen on a phone, in Polish: “GADAM po angielsku” edge to edge, a yellow greeting bubble on the letter M and a black booking button at the bottom.'],
+    ['dymek', 'The invitation in a bubble.', 'Second screen on a phone, in Polish: a heading, then a small drawn Justyna on the left and a cream speech bubble inviting you to a trial lesson.'],
+    ['lekcje', 'Lessons, stacked.', 'The lessons section on a phone, in Polish: colorful lesson cards stacked one under another, each with a description and a drawing of Justyna.']] as [string, string, string][],
+  s8h: ['Speed, consent', 'and the *small pages.*'],
+  s8rows: [
+    ['Speed', 'PageSpeed on mobile: 98 for performance (median of 5 runs, November 29, 2026), 97 for accessibility, 100 for best practices and for SEO.'],
+    ['Consent', 'Nothing tracks before consent. Analytics and the Meta Pixel load only after a separate opt-in.'],
+    ['Pages', 'The privacy policy, the terms and a custom 404 page look just like the homepage.'],
+    ['Accounts', 'The repo, the domain and the calendar are Justyna\'s. A change goes live about a minute after it\'s saved.'],
+  ] as [string, string][],
+  endH: ['Got a website you\'d rather', 'not send *people* to?'],
+  endP: 'Give me 15 minutes on a free call, and I\'ll tell you what I\'d change first.',
+  btn: 'Book 15 minutes', nextK: 'Next project',
+  ldH: 'Gadam po angielsku: an online English school website in 4 days',
+  ldAbout: 'The gadampoangielsku.pl website: designed from scratch, drawings of Justyna made from her photo, trial lesson booking in Google Calendar, a separate phone layout',
+};
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Article', headline: T.ldH, inLanguage: locale, about: T.ldAbout,
+      author: { '@type': 'Person', name: 'Kacper Mioduszewski', url: 'https://mioduszewsky.com' + T.homeHref },
+      image: `https://mioduszewsky.com${dir}/og-gadam.jpg`, mainEntityOfPage: url },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'mioduszewsky', item: 'https://mioduszewsky.com' + T.homeHref },
+      { '@type': 'ListItem', position: 2, name: 'Gadam po angielsku', item: url } ] },
+  ],
+};
+---
+<VariantLayout title={T.title} description={T.description}
+  bg="#F04E23" fg="#F4EFE3" switcher={false} robots="index, follow, max-image-preview:large" locale={locale} alternatePath={T.alt} ogImagePath={`${dir}/og-gadam.jpg`}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <div class="case" data-pause={T.pause}>
+    <a class="skip" href="#main">{T.skip}</a>
+    <CaseLockup locale={locale} client="gadam" clientName="Gadam po angielsku" alternatePath={T.alt} tone="dark" fit={{ h: .3, base: 1 }} avoid />
+
+    <main id="main">
+      <article>
+        <!-- 1. Otwarcie na pomarańczu Gadam: nazwa w dwóch krojach jak na stronie Justyny, żółty dymek niesie fakt „4 dni”.
+             Z lewej zdanie i trzy wiersze, z prawej nagranie strony. Na telefonie nagranie jest poza pierwszym ekranem. -->
+        <header class="open pop" data-tone="dark">
+          <div class="wrap open-in">
+            <div class="open-txt">
+              <p class="metka">{T.metka}</p>
+              <h1 class="name">
+                <span class="name-in" aria-hidden="true">
+                  <span class="g">Gadam<span class="bub"><span>{T.dymek}</span></span></span>
+                  <span class="pa">po angielsku</span>
+                </span>
+                <span class="sr">{T.h1}</span>
+              </h1>
+              <p class="zdanie" aria-hidden="true" set:html={P(T.zdanie)} />
+              <dl class="rows">
+                {T.wiersze.map(([k, v]) => <div><dt>{k}</dt><dd set:html={P(v)} /></div>)}
+              </dl>
+              <a class="live" href={T.live} target="_blank" rel="noopener">{T.liveTxt}<ExtArrow weight={600} /></a>
+            </div>
+            <figure class="open-shot">
+              <div class="loop" data-loop data-d={`${dir}/strona.mp4`} data-m={`${dir}/strona-m.mp4`}>
+                <picture>
+                  <source media="(max-width: 767px)" srcset={`${dir}/strona-m-poster.webp`} width="780" height="1328" />
+                  <img src={`${dir}/strona-poster.webp`} width="1920" height="1200" fetchpriority="high" decoding="async" alt={T.stronaAlt} />
+                </picture>
+                <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+              </div>
+            </figure>
+          </div>
+        </header>
+
+        <!-- 2. Punkt wyjścia i pięć wersji, na kremie. -->
+        <section class="cream start" data-tone="light" aria-labelledby="s2-h">
+          <div class="wrap two">
+            <div class="two-txt">
+              <p class="kicker">{T.s2k}</p>
+              <h2 id="s2-h" set:html={H(T.s2h)} />
+              {T.s2p.map((t) => <p class="lead" set:html={P(t)} />)}
+            </div>
+            <figure class="two-shot frame">
+              <img src={`${dir}/przed-1440.webp`} width="1920" height="1200" loading="lazy" decoding="async" alt={T.przedAlt} />
+              <figcaption set:html={P(T.przedCap)} />
+            </figure>
+          </div>
+          <div class="wrap vers">
+            <div class="vers-txt">
+              <p class="kicker">{T.s3k}</p>
+              <h2 id="s3-h" set:html={H(T.s3h)} />
+              <p class="lead" set:html={P(T.s3p)} />
+            </div>
+            <ol class="vers-l" aria-labelledby="s3-h">
+              {T.wersje.map(([f, n, o], i) => (
+                <li class:list={[f === 'a3' && 'won']} style={`--i: ${i}`} data-in>
+                  <img src={`${dir}/wersja-${f}.webp`} width="960" height="600" loading="lazy" decoding="async" alt={T.wersjaAlt(n, o)} />
+                  <p><b>{n}</b><span>{o}</span></p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <!-- 3. Rysunki: cztery kolory lekcji jako cztery pasy z czterema pozami, pod nimi nagranie „Jak uczę”. -->
+        <section class="pop draw" data-tone="dark" aria-labelledby="s4-h">
+          <div class="wrap head">
+            <div><p class="kicker">{T.s4k}</p><h2 id="s4-h" set:html={H(T.s4h)} /></div>
+            <p class="lead" set:html={P(T.s4p)} />
+          </div>
+          <div class="wrap">
+            <ul class="pasy" role="img" aria-label={T.pasyLabel}>
+              {T.pasy.map((p, i) => (
+                <li class={`pas pas-${p.k}`} style={`--i: ${i}`} data-in aria-hidden="true">
+                  <p class="pas-n">{p.n}</p>
+                  <p class="pas-h">{p.h}</p>
+                  <div class={`il il-${p.il}`}></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="wrap jak">
+            <p class="lead jak-p" set:html={P(T.jakP)} />
+            <figure class="jak-shot">
+              <div class="loop" data-loop data-d={`${dir}/jak.mp4`} data-m={`${dir}/jak-m.mp4`}>
+                <picture>
+                  <source media="(max-width: 767px)" srcset={`${dir}/jak-m-poster.webp`} width="780" height="1328" />
+                  <img src={`${dir}/jak-poster.webp`} width="1920" height="1200" loading="lazy" decoding="async" alt={T.jakAlt} />
+                </picture>
+                <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+              </div>
+              <figcaption set:html={P(T.jakCap)} />
+            </figure>
+          </div>
+        </section>
+
+        <!-- 4. Szczegóły na żółci: wiersze obok nagrania zadania, pod nimi opinie na całą szerokość. -->
+        <section class="yellow det" data-tone="light" data-logo="flat" aria-labelledby="s5-h">
+          <div class="wrap two">
+            <div class="two-txt">
+              <p class="kicker">{T.s5k}</p>
+              <h2 id="s5-h" set:html={H(T.s5h)} />
+              <dl class="rows rows-ink">
+                {T.s5rows.map(([k, v]) => <div><dt>{k}</dt><dd set:html={P(v)} /></div>)}
+              </dl>
+            </div>
+            <figure class="two-shot">
+              <div class="loop frame-l" data-loop data-d={`${dir}/zadanie.mp4`} data-m={`${dir}/zadanie-m.mp4`}>
+                <picture>
+                  <source media="(max-width: 767px)" srcset={`${dir}/zadanie-m-poster.webp`} width="780" height="1328" />
+                  <img src={`${dir}/zadanie-poster.webp`} width="1920" height="1200" loading="lazy" decoding="async" alt={T.zadanieAlt} />
+                </picture>
+                <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+              </div>
+              <figcaption set:html={P(T.zadanieCap)} />
+            </figure>
+          </div>
+          <div class="wrap">
+            <figure class="wide frame">
+              <picture>
+                <source media="(max-width: 700px)" srcset={`${dir}/tel-opinie.webp`} width="1170" height="1992" />
+                <img src={`${dir}/opinie-1440.webp`} width="2880" height="1800" loading="lazy" decoding="async" alt={T.opinieAlt} />
+              </picture>
+              <figcaption set:html={P(T.opinieCap)} />
+            </figure>
+          </div>
+        </section>
+
+        <!-- 5. Zapis na tuszu. -->
+        <section class="ink book" data-tone="dark" aria-labelledby="s6-h">
+          <div class="wrap two two-r">
+            <div class="two-txt">
+              <p class="kicker">{T.s6k}</p>
+              <h2 id="s6-h" set:html={H(T.s6h)} />
+              {T.s6p.map((t) => <p class="lead" set:html={P(t)} />)}
+            </div>
+            <figure class="two-shot frame">
+              <img src={`${dir}/kalendarz-okienko.webp`} width="1880" height="540" loading="lazy" decoding="async" alt={T.kalAlt} />
+              <figcaption set:html={P(T.kalCap)} />
+            </figure>
+          </div>
+        </section>
+
+        <!-- 6. Telefon na niebieskim: trzy pełne ekrany z iPhone'a. -->
+        <section class="blue phone" data-tone="light" aria-labelledby="s7-h">
+          <div class="wrap ph">
+            <div class="ph-txt">
+              <p class="kicker">{T.s7k}</p>
+              <h2 id="s7-h" set:html={H(T.s7h)} />
+              {T.s7p.map((t) => <p class="lead" set:html={P(t)} />)}
+            </div>
+            <ul class="ph-l">
+              {T.tel.map(([f, cap, alt], i) => (
+                <li style={`--i: ${i}`} data-in>
+                  <figure>
+                    <img src={`${dir}/tel-${f}.webp`} width="1170" height="1992" loading="lazy" decoding="async" alt={alt} />
+                    <figcaption>{cap}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <!-- 7. Szybkość, zgody, podstrony, konta. -->
+        <section class="cream under" data-tone="light" aria-labelledby="s8-h">
+          <div class="wrap">
+            <h2 id="s8-h" set:html={H(T.s8h)} />
+            <dl class="rows rows-big">
+              {T.s8rows.map(([k, v]) => <div><dt>{k}</dt><dd set:html={P(v)} /></div>)}
+            </dl>
+          </div>
+        </section>
+      </article>
+
+      <!-- 8. Wyjście: pomarańcz, jedno pytanie, jeden przycisk, następna realizacja z pętli. -->
+      <section class="end pop" data-tone="dark" aria-labelledby="end-h">
+        <div class="wrap end-in">
+          <h2 id="end-h" set:html={H(T.endH)} />
+          <div class="end-txt">
+            <p set:html={P(T.endP)} />
+            <a class="btn" href={T.contact}>{T.btn}</a>
+          </div>
+        </div>
+        <a class="next" href={next.href}>
+          <span class="wrap next-in"><span class="next-k">{T.nextK}</span><span class="next-n">{next.name}<span aria-hidden="true"> →</span></span></span>
+        </a>
+      </section>
+    </main>
+    <div class="foot"><BrandFooter locale={locale} full /></div>
+  </div>
+</VariantLayout>
+
+<script>
+  // Pętle wideo: ten sam mechanizm co w GlassStone (plakat od razu, źródło wstawiane ekran przed sekcją, gra tylko w widoku,
+  // przy prefers-reduced-motion nic się nie pobiera, przycisk pauzy na każdej pętli, WCAG 2.2.2).
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = matchMedia('(max-width: 767px)');
+  type St = { v: HTMLVideoElement; b: HTMLButtonElement; inview: boolean; user: boolean; tries: number; timer?: number };
+  const loops = [...document.querySelectorAll<HTMLElement>('.case [data-loop]')];
+  const st = new Map<HTMLElement, St>();
+  const pauza = document.querySelector<HTMLElement>('.case[data-pause]')?.dataset.pause || 'Zatrzymaj nagranie';
+  const label = (s: St) => { s.b.setAttribute('aria-pressed', String(s.user)); s.b.setAttribute('aria-label', pauza); };
+  const sync = (el: HTMLElement) => {
+    const s = st.get(el); if (!s) return;
+    clearTimeout(s.timer);
+    if (s.inview && !s.user && !still.matches && el.dataset.loaded) {
+      if (s.v.paused) s.v.play().then(() => { s.tries = 0; }).catch((e) => { if (e?.name !== 'AbortError' && s.tries++ < 4) s.timer = window.setTimeout(() => sync(el), 700); });
+    } else { s.tries = 0; s.v.pause(); }
+  };
+  const load = (el: HTMLElement) => {
+    const s = st.get(el); if (!s || el.dataset.loaded || still.matches) return;
+    const src = document.createElement('source'); src.src = (narrow.matches ? el.dataset.m : el.dataset.d) || ''; src.type = 'video/mp4';
+    s.v.poster = el.querySelector('img')?.currentSrc || '';
+    s.v.append(src); s.v.preload = 'auto'; s.v.load(); el.dataset.loaded = '1'; s.b.hidden = false;
+  };
+  const unload = (el: HTMLElement) => {
+    const s = st.get(el); if (!s || !el.dataset.loaded) return;
+    clearTimeout(s.timer); s.tries = 0; s.v.pause(); s.v.querySelectorAll('source').forEach((x) => x.remove()); s.v.preload = 'none'; s.v.load();
+    delete el.dataset.loaded; s.b.hidden = true;
+  };
+  const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !still.matches) { load(e.target as HTMLElement); near.unobserve(e.target); } }), { rootMargin: '100% 0px' });
+  const seen = new IntersectionObserver((es) => es.forEach((e) => {
+    const el = e.target as HTMLElement, s = st.get(el); if (!s) return;
+    s.inview = e.isIntersecting && e.intersectionRatio >= .15; sync(el);
+  }), { threshold: [0, .15] });
+  loops.forEach((el) => {
+    const v = el.querySelector('video'); if (!v) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'lp'; b.hidden = true; el.append(b);
+    const s: St = { v, b, inview: false, user: false, tries: 0 }; st.set(el, s); label(s);
+    b.addEventListener('click', () => { s.user = !s.user; label(s); sync(el); });
+    v.addEventListener('canplay', () => sync(el));
+    near.observe(el); seen.observe(el);
+  });
+  still.addEventListener('change', () => loops.forEach((el) => { if (still.matches) unload(el); else near.observe(el); }));
+
+  // Wejścia (pasy rysunków, wersje, telefony): klasa .js-in włącza stan początkowy, .is-in go zdejmuje. Bez JS wszystko stoi od razu.
+  const root = document.querySelector('.case');
+  if (root && !still.matches && 'IntersectionObserver' in window) {
+    root.classList.add('js-in');
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .2 });
+    root.querySelectorAll('[data-in]').forEach((el) => io.observe(el));
+  }
+</script>
+
+<style>
+  .case {
+    /* Kolory gadampoangielsku.pl (src/a3/strona.css, :root). */
+    --pop: #F04E23; --cream: #F4EFE3; --ink: #1A1512; --blue: #9FB9DA; --yellow: #F5D61D; --red: #C4161C; --green: #86D72F;
+    --line: 2px; --r: clamp(14px, 1.6vw, 24px);
+    --gutter: clamp(20px, 3.4vw, 56px); --max: 1680px;
+    --sec: clamp(56px, 6vw, 104px); --in: clamp(24px, 2.8vw, 48px);
+    --footer-pad: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+    --cols: repeat(12, minmax(0, 1fr)); --cgap: clamp(16px, 2.6vw, 40px);
+    --ease: cubic-bezier(.23, 1, .32, 1);
+    font-family: 'DMSansCase', system-ui, sans-serif; background: var(--pop); color: var(--cream); overflow-x: clip;
+  }
+  @font-face { font-family: 'AntonCase'; font-weight: 400; font-display: swap; src: url('/fonts/gadam/anton-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'AntonCase'; font-weight: 400; font-display: swap; src: url('/fonts/gadam/anton.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'AlfaCase'; font-weight: 400; font-display: swap; src: url('/fonts/gadam/alfa-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'AlfaCase'; font-weight: 400; font-display: swap; src: url('/fonts/gadam/alfa.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'DMSansCase'; font-weight: 400 700; font-display: swap; src: url('/fonts/gadam/dmsans-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'DMSansCase'; font-weight: 400 700; font-display: swap; src: url('/fonts/gadam/dmsans.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+  .case :is(h1,h2,h3,p,figure,dl,dd,ol,ul) { margin: 0; }
+  .case :is(ol,ul) { padding: 0; list-style: none; }
+  .case p { text-wrap: pretty; }
+  .case :is(a,button):focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .case :is(.pop, .ink) :is(a,button):focus-visible { outline-color: var(--cream); }
+  .case ::selection { background: var(--yellow); color: var(--ink); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: fixed; top: 12px; left: 12px; z-index: 150; padding: 12px 20px; background: var(--ink); color: var(--cream); transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+  .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { font-size: 14px; line-height: 1.45; padding-top: 12px; opacity: .82; }
+
+  /* Tła sekcji */
+  .pop { background: var(--pop); color: var(--cream); }
+  .cream { background: var(--cream); color: var(--ink); }
+  .yellow { background: var(--yellow); color: var(--ink); }
+  .ink { background: var(--ink); color: var(--cream); }
+  .blue { background: var(--blue); color: var(--ink); }
+  section { padding: var(--sec) 0; }
+
+  /* Typografia: nagłówki Anton wersalikami, jedno słowo w Alfa Slab One (em), tekst DM Sans. */
+  h2 { font-family: 'AntonCase', 'Arial Narrow', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(38px, 5.6vw, 92px); line-height: 1.06; letter-spacing: .005em; text-wrap: balance; }
+  .case :global(h2 em) { font-family: 'AlfaCase', Georgia, serif; font-style: normal; font-size: .8em; letter-spacing: 0; }
+  .case :global(.ln) { display: block; }
+  .cream h2 { color: var(--pop); }
+  .kicker { font-family: 'AntonCase', sans-serif; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px !important; }
+  .cream .kicker { color: var(--pop); }
+  .lead { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; max-width: 34em; }
+
+  /* Ramka ujęć: gruby tusz i duży promień, jak karty na stronie Justyny. */
+  .frame img, .frame-l, .open-shot .loop, .jak-shot .loop { border: var(--line) solid var(--ink); border-radius: var(--r); }
+  .frame img { background: var(--cream); }
+  .loop { position: relative; overflow: hidden; background: var(--ink); aspect-ratio: 1920 / 1200; }
+  .loop img, .loop video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .loop video { position: absolute; inset: 0; }
+  .case :global(.lp) { position: absolute; left: 14px; bottom: 14px; z-index: 2; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgb(26 21 18 / .7); color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .case :global(.lp[hidden]) { display: none; }
+  .case :global(.lp)::before { content: ''; box-sizing: border-box; width: 10px; height: 12px; border-inline: 3px solid currentColor; }
+  .case :global(.lp[aria-pressed="true"])::before { width: 0; height: 0; margin-left: 3px; border-inline: 0; border-block: 7px solid transparent; border-left: 11px solid currentColor; }
+  .case :global(.lp):hover { background: rgb(26 21 18 / .9); }
+  .case :global(.lp:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--ink); }
+  .loop video::-webkit-media-controls-start-playback-button, .loop video::-webkit-media-controls { display: none !important; -webkit-appearance: none; }
+
+  /* 1. Otwarcie */
+  .open { padding-top: calc(104px + clamp(8px, 1.6vw, 24px)); padding-bottom: var(--sec); box-sizing: border-box; }
+  .open-in { display: grid; grid-template-columns: var(--cols); gap: var(--cgap); align-items: center; }
+  .open-txt { grid-column: 1 / span 6; display: grid; justify-items: start; }
+  .open-shot { grid-column: 7 / -1; transform: rotate(1.2deg); }
+  .metka { font-family: 'AntonCase', sans-serif; font-size: clamp(12px, 1vw, 15px); letter-spacing: .14em; text-transform: uppercase; }
+  /* Nazwa: „GADAM” w Anton, „PO ANGIELSKU” w Alfa Slab One, jak na pierwszym ekranie strony Justyny; rozmiar od szerokości kolumny. */
+  .name { margin-top: clamp(10px, 1.2vw, 18px) !important; font-weight: 400; line-height: 1; }
+  .name-in { display: grid; justify-items: start; text-transform: uppercase; }
+  .name .g { position: relative; font-family: 'AntonCase', 'Arial Narrow', sans-serif; font-size: clamp(96px, 15.5vw, 264px); line-height: .92; letter-spacing: -.005em; }
+  .name .pa { font-family: 'AlfaCase', Georgia, serif; font-size: clamp(31px, 5.05vw, 86px); line-height: 1.05; margin-top: clamp(2px, .5vw, 8px); white-space: nowrap; }
+  /* Dymek z faktem: kształt i kolor dymka „Hello!” ze strony Justyny, przyczepiony do litery M. Wejście: wyskakuje od ogonka. */
+  .bub { position: absolute; left: 86%; bottom: 62%; width: max-content; padding: .2em .42em .22em; background: var(--yellow); color: var(--ink); border-radius: 50%;
+    font-family: 'AlfaCase', Georgia, serif; font-size: .25em; line-height: 1; letter-spacing: 0; transform: rotate(-8deg); transform-origin: 12% 100%; white-space: nowrap; }
+  .bub::after { content: ''; position: absolute; left: 14%; bottom: -24%; width: 30%; height: 46%; background: var(--yellow); clip-path: polygon(8% 0, 100% 0, 0 100%); }
+  .bub span { position: relative; z-index: 1; display: block; transform: skewX(-6deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .bub { animation: bub .7s var(--ease) .35s both; }
+    @keyframes bub { from { transform: rotate(-22deg) scale(0); } 70% { transform: rotate(-5deg) scale(1.06); } to { transform: rotate(-8deg) scale(1); } }
+  }
+  .zdanie { margin-top: clamp(20px, 2.4vw, 40px) !important; font-weight: 700; font-size: clamp(22px, 2.15vw, 36px); line-height: 1.22; letter-spacing: -.015em; max-width: 21em; text-wrap: balance; }
+  .rows { margin-top: clamp(18px, 2vw, 32px) !important; width: 100%; max-width: 40em; border-top: var(--line) solid currentColor; }
+  .rows > div { display: grid; grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 45%, transparent); align-items: baseline; }
+  .rows dt { font-family: 'AntonCase', sans-serif; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  .rows dd { font-size: clamp(16px, 1.2vw, 18px); font-weight: 500; line-height: 1.4; }
+  .live :global(.ext-arrow) { stroke: currentColor; }
+  .live { margin-top: clamp(18px, 2vw, 28px); color: inherit; font-weight: 700; font-size: 16px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+  /* Układ „tekst obok ujęcia” */
+  .two { display: grid; grid-template-columns: var(--cols); gap: var(--cgap); align-items: center; }
+  .two-txt { grid-column: 1 / span 5; display: grid; gap: 16px; align-content: start; }
+  .two-txt h2, .ph-txt h2, .vers-txt h2 { font-size: clamp(34px, 4.3vw, 72px); }
+  .two-txt h2 { margin-bottom: 8px; }
+  .two-shot { grid-column: 6 / -1; }
+  .two-r .two-txt { grid-column: 8 / -1; grid-row: 1; }
+  .two-r .two-shot { grid-column: 1 / span 7; grid-row: 1; }
+
+  /* 2. Punkt wyjścia + pięć wersji */
+  .start .two-shot { grid-column: 7 / -1; }
+  .start .two-txt { grid-column: 1 / span 6; }
+  .vers { margin-top: var(--sec); display: grid; grid-template-columns: var(--cols); gap: var(--in) var(--cgap); align-items: end; }
+  .vers-txt { grid-column: 1 / -1; display: grid; grid-template-columns: var(--cols); column-gap: var(--cgap); align-items: end; }
+  .vers-txt .kicker, .vers-txt h2 { grid-column: 1 / span 6; }
+  .vers-txt .lead { grid-column: 7 / -1; grid-row: 2; padding-bottom: .3em; }
+  .vers-l { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 22px); align-items: start; }
+  .vers-l img { display: block; width: 100%; height: auto; border: var(--line) solid var(--ink); border-radius: clamp(8px, 1vw, 14px); aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .vers-l p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding-top: 10px; font-size: 14px; line-height: 1.35; }
+  .vers-l b { font-family: 'AntonCase', sans-serif; font-weight: 400; font-size: 22px; letter-spacing: .02em; }
+  .vers-l .won img { outline: 5px solid var(--pop); outline-offset: 3px; }
+  .vers-l .won b { color: var(--pop); }
+  .vers-l .won span { background: var(--yellow); padding: 2px 10px; border-radius: 999px; font-weight: 700; }
+
+  /* 3. Rysunki */
+  .head { display: grid; grid-template-columns: var(--cols); gap: var(--cgap); align-items: end; }
+  .head > div { grid-column: 1 / span 7; }
+  .head > .lead { grid-column: 8 / -1; padding-bottom: .4em; }
+  .pasy { margin-top: var(--in); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 18px); }
+  .pas { position: relative; overflow: hidden; border-radius: var(--r); aspect-ratio: 3 / 4.3; color: var(--ink); padding: clamp(14px, 1.6vw, 26px); box-sizing: border-box; }
+  .pas-blue { background: var(--blue); --il-fill: #fff; --il-line: var(--blue); }
+  .pas-yellow { background: var(--yellow); --il-fill: #fff; --il-line: #d9b800; }
+  .pas-red { background: var(--red); color: var(--cream); --il-fill: var(--cream); --il-line: var(--red); }
+  .pas-green { background: var(--green); --il-fill: #fff; --il-line: #5fb511; }
+  .pas-n { font-family: 'AntonCase', sans-serif; font-size: clamp(10px, .85vw, 13px); letter-spacing: .12em; text-transform: uppercase; }
+  .pas-h { font-family: 'AntonCase', sans-serif; text-transform: uppercase; font-size: clamp(22px, 3.3vw, 56px); line-height: 1; margin-top: 6px !important; }
+  .il { position: absolute; left: 4%; right: -10%; bottom: -3%; aspect-ratio: 1; }
+  .il::before, .il::after { content: ''; position: absolute; inset: 0; -webkit-mask: var(--m) center bottom / contain no-repeat; mask: var(--m) center bottom / contain no-repeat; }
+  .il::before { --m: var(--fill); background: var(--il-fill); }
+  .il::after { --m: var(--line); background: var(--il-line); }
+  .il-hero { --fill: url('/case/gadam/il-hero-fill.webp'); --line: url('/case/gadam/il-hero.webp'); }
+  .il-talk { --fill: url('/case/gadam/il-talk-fill.webp'); --line: url('/case/gadam/il-talk.webp'); }
+  .il-travel { --fill: url('/case/gadam/il-travel-fill.webp'); --line: url('/case/gadam/il-travel.webp'); left: -14%; right: -22%; bottom: -34%; }
+  .il-laptop { --fill: url('/case/gadam/il-laptop-fill.webp'); --line: url('/case/gadam/il-laptop.webp'); }
+  .jak { margin-top: var(--sec); display: grid; grid-template-columns: var(--cols); gap: var(--in) var(--cgap); }
+  .jak-p { grid-column: 1 / span 6; font-size: clamp(20px, 2vw, 32px); line-height: 1.3; font-weight: 700; letter-spacing: -.01em; max-width: 24em; }
+  .jak-shot { grid-column: 1 / -1; }
+
+  /* 4. Szczegóły */
+  .rows-ink { max-width: none; }
+  .rows-ink > div { padding: 16px 0; }
+  .rows-ink dd { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; }
+  .det .two { align-items: center; }
+  .det .two-txt { grid-column: 1 / span 6; }
+  .det .two-shot { grid-column: 7 / -1; }
+  .case .wide { margin-top: var(--sec); }
+
+  /* 5. Zapis */
+  .book .lead { color: color-mix(in srgb, var(--cream) 90%, transparent); }
+  .book .kicker { color: var(--yellow); }
+  .book .frame img { border-color: var(--cream); }
+  .book .two-r .two-txt { grid-column: 8 / -1; }
+
+  /* 6. Telefon */
+  .ph { display: grid; grid-template-columns: var(--cols); gap: var(--cgap); align-items: center; }
+  .ph-txt { grid-column: 1 / span 4; display: grid; gap: 16px; }
+  .ph-txt h2 { margin-bottom: 8px; }
+  .ph-l { grid-column: 6 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 28px); align-items: start; }
+  .ph-l li:nth-child(2) { margin-top: clamp(24px, 4vw, 72px); }
+  .ph-l li:nth-child(3) { margin-top: clamp(48px, 8vw, 144px); }
+  .ph-l img { border: var(--line) solid var(--ink); border-radius: clamp(16px, 2vw, 32px); }
+
+  /* 7. Pod spodem */
+  .under h2 { margin-bottom: var(--in) !important; }
+  .rows-big { max-width: none; margin-top: 0 !important; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--cgap); border-top: 0; }
+  .rows-big > div { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px 0 8px; border-top: var(--line) solid var(--ink); border-bottom: 0; align-content: start; }
+  .rows-big dt { color: var(--pop); }
+  .rows-big dd { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; }
+
+  /* 8. Wyjście */
+  .end { padding-bottom: 0; border-top: var(--line) solid var(--cream); }
+  .end-in { display: grid; gap: var(--in); padding-bottom: var(--sec); }
+  .end h2 { font-size: clamp(40px, 7vw, 120px); }
+  .end-txt { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; }
+  .end-txt p { font-size: clamp(18px, 1.6vw, 24px); line-height: 1.45; }
+  .btn { display: inline-block; padding: 18px 32px; border-radius: 999px; background: var(--ink); color: var(--cream); text-decoration: none; font-size: 16px; font-weight: 700; transition: transform .25s var(--ease), background .2s; }
+  .btn:hover { background: #000; transform: translateY(-2px); }
+  .next { display: block; color: var(--cream); text-decoration: none; }
+  .next-in { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: var(--in); }
+  .next-in::before { content: ''; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: var(--line); background: var(--cream); }
+  .next-k { font-family: 'AntonCase', sans-serif; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; }
+  .next-n { font-family: 'AntonCase', sans-serif; text-transform: uppercase; font-size: clamp(40px, 6.4vw, 104px); line-height: 1; }
+  .next:hover .next-n { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 10px; }
+  .foot { background: #f8f9f2; color: #000; }
+
+  /* Wejścia: tylko transform i opacity, krótko, z przesunięciem o indeks. */
+  @media (prefers-reduced-motion: no-preference) {
+    .case:global(.js-in) [data-in] { opacity: 0; transform: translateY(28px); transition: opacity .5s ease-out, transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+    .case:global(.js-in) :global([data-in].is-in) { opacity: 1; transform: none; }
+    .case:global(.js-in) .pas .il { transform: translateY(14%) rotate(4deg); transition: transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 70ms + 120ms); }
+    .case:global(.js-in) :global(.pas.is-in) .il { transform: none; }
+  }
+
+  @media (max-width: 1100px) { .rows-big { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) {
+    .open-in, .two, .vers, .head, .jak, .ph { grid-template-columns: minmax(0, 1fr); }
+    .vers-txt > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+    .vers-txt { row-gap: 16px; }
+    .open-in > *, .two > *, .vers > *, .head > *, .jak > *, .ph > *, .two-r .two-txt, .two-r .two-shot, .start .two-txt, .start .two-shot, .det .two-txt, .det .two-shot { grid-column: 1 / -1; grid-row: auto; }
+    .two, .ph, .head { row-gap: var(--in); }
+    .open-shot { transform: none; }
+    .name .g { font-size: clamp(96px, 31vw, 300px); }
+    .name .pa { font-size: clamp(31px, 10.1vw, 98px); }
+    .bub { left: 57%; bottom: 76%; }
+    .vers-l { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pasy { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pas-h { font-size: clamp(26px, 6.4vw, 56px); }
+    .rows-big { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* Telefon: ujęcia od krawędzi do krawędzi, pełne ekrany z telefonu, ręczne linie nagłówków puszczone. */
+  @media (max-width: 700px) {
+    .case :global(.ln) { display: inline; }
+    h2 { font-size: clamp(36px, 11vw, 56px); }
+    .end h2 { font-size: clamp(38px, 11.5vw, 60px); }
+    .case :is(.open-shot, .two-shot, .jak-shot, .wide) { margin-inline: calc(var(--gutter) * -1); }
+    .frame img, .frame-l, .open-shot .loop, .jak-shot .loop { border-radius: 0; border-inline: 0; }
+    .loop { aspect-ratio: 780 / 1328; }
+    figcaption { padding-inline: var(--gutter); }
+    .vers-l { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vers-l .won { grid-column: 1 / -1; }
+    /* trzy ekrany telefonu jako pas przesuwany palcem, każdy w całości */
+    .ph-l { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+    .ph-l::-webkit-scrollbar { display: none; }
+    .ph-l li { flex: 0 0 72%; scroll-snap-align: start; margin-top: 0 !important; }
+    .ph-l figcaption { padding-inline: 0; }
+    .rows > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  }
+  /* Pierwszy ekran telefonu jak plakat (zasada z GlassStone, Kacper 25.11): nagranie zaczyna się dopiero po przewinięciu.
+     Otwarcie ma co najmniej wysokość okna plus wysokość nagrania, blok tekstu wypełnia okno, a zapas idzie równo w przerwy. */
+  @media (max-width: 480px) and (max-aspect-ratio: 2/3) {
+    .open { padding-top: 88px; padding-bottom: 0; }
+    .open-in { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+    .open-txt { box-sizing: border-box; min-height: calc(100vh - 88px); min-height: calc(100svh - 88px); display: flex; flex-direction: column; justify-content: space-evenly; align-items: stretch; padding-bottom: 24px; }
+    .open-txt > * { margin-top: 0 !important; }
+    .zdanie { font-size: clamp(18px, 5.1vw, 22px); line-height: 1.25; }
+    .open .rows > div { grid-template-columns: minmax(0, 5.2em) minmax(0, 1fr); gap: 10px; padding: 8px 0; }
+    .open .rows dd { font-size: 15px; line-height: 1.35; }
+    .open .rows dt { font-size: 12px; }
+  }
+</style>
