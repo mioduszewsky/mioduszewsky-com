@@ -56,7 +56,7 @@ const T = pl ? {
   stronaAlt: 'Nagranie gadampoangielsku.pl: pomarańczowy pierwszy ekran z napisem „Gadam po angielsku” i żółtym dymkiem z powitaniem, przewijanie przez rysunek Justyny w wianku i jej zdjęcie do czterech kolorowych kafli lekcji.',
   s2k: 'Punkt wyjścia', s2h: ['Justyna miała już stronę.', 'Zrobiła ją *sama.*'],
   s2p: [
-    'We wrześniu postawiła ją w Astro. Zrobiłem wtedy przegląd, poprawiłem błędy i pierwszy ekran na telefonie. Strona działała, ale Justyna chciała innej i nie puściła na nią żadnej reklamy.',
+    'We wrześniu zrobiłem jej przegląd, poprawiłem błędy i pierwszy ekran na telefonie. Strona działała, ale Justyna chciała innej i nie puściła na nią żadnej reklamy.',
     'W listopadzie zaczęliśmy od zera. Teksty zostały jej: w większości to słowa z tamtej strony.',
   ],
   przedAlt: 'Pierwszy ekran strony z września: żółte tło, przekreślone zdanie „Sorry, my English is not very good.” i hasło „Zdanie, którego już nie musisz mówić”.',
@@ -81,9 +81,11 @@ const T = pl ? {
   ] as [string, string][],
   zadanieAlt: 'Nagranie zadania na końcu strony: zdanie „I ___ English.” i trzy słowa do wyboru, po kliknięciu złego i dobrego słowa rysowana Justyna odpowiada w dymku.',
   zadanieCap: 'Zadanie na końcu strony: wybór słowa i odpowiedź Justyny.',
+  memAlt: 'Otwarte pytanie z FAQ „Jak szybko zobaczę efekty?”: pod odpowiedzią dwa rysunki psów, mały płaczący z podpisem „Ty przed pierwszą lekcją” i wielki umięśniony z podpisem „Ty po dwóch latach”.',
+  memCap: 'Mem pod pytaniem z FAQ.',
   opinieAlt: 'Opinie uczniów na stronie w kolorowych dymkach, niebieskim i żółtym. Imiona pod dymkami ukryte.',
   opinieCap: 'Opinie w dymkach. Imiona uczniów ukryłem na zrzucie.',
-  s6k: 'Zapis', s6h: ['Lekcję próbną umawia się', 'bez wychodzenia *ze strony.*'],
+  s6k: 'Zapis', s6h: ['Lekcję *próbną*', 'umawia się', 'bez wychodzenia', 'ze strony.'],
   s6p: [
     'Każdy przycisk zapisu otwiera kalendarz Google Justyny w okienku na stronie. Takich miejsc jest 14, od paska u góry po zadanie na końcu.',
     'Odwiedzający wybiera termin 30-minutowej lekcji za 0 zł i podaje imię oraz e-mail. Justyna dostaje termin w swoim kalendarzu.',
@@ -129,7 +131,7 @@ const T = pl ? {
   stronaAlt: 'Screen recording of gadampoangielsku.pl, in Polish: an orange first screen with “Gadam po angielsku” (I speak English) and a yellow speech bubble with a greeting, then a scroll past a drawing of Justyna in a flower crown and her photo, down to four colorful lesson tiles.',
   s2k: 'Starting point', s2h: ['Justyna already had a site.', 'She built it *herself.*'],
   s2p: [
-    'She put it together in Astro in September. I reviewed it back then, fixed a few bugs and reworked the first screen on phones. It worked, but Justyna wanted a different one and never ran a single ad to it.',
+    'In September I reviewed it, fixed a few bugs and reworked the first screen on phones. It worked, but Justyna wanted a different one and never ran a single ad to it.',
     'In November we started from scratch. The copy stayed hers: most of it comes from that first site.',
   ],
   przedAlt: 'First screen of the September site, in Polish: a yellow background, the sentence “Sorry, my English is not very good.” crossed out, and the line “A sentence you no longer have to say”.',
@@ -154,9 +156,11 @@ const T = pl ? {
   ] as [string, string][],
   zadanieAlt: 'Screen recording of the exercise at the end of the page: the sentence “I ___ English.” with three words to choose from. After a wrong and then a right pick, the drawn Justyna answers in a speech bubble.',
   zadanieCap: 'The exercise at the end of the page: pick a word, get Justyna\'s answer.',
+  memAlt: 'An open FAQ item, in Polish, “How soon will I see results?”: under the answer, two drawn dogs, a small crying one captioned “You before your first lesson” and a huge muscular one captioned “You after two years”.',
+  memCap: 'The meme under an FAQ question: “You before your first lesson” and “You after two years”.',
   opinieAlt: 'Student reviews on the site, in Polish, in colorful speech bubbles, blue and yellow. The names under the bubbles are hidden.',
   opinieCap: 'Reviews in speech bubbles. I hid the students\' names in this screenshot.',
-  s6k: 'Booking', s6h: ['Book a trial lesson', 'without leaving *the page.*'],
+  s6k: 'Booking', s6h: ['Book a *trial* lesson', 'without leaving', 'the page.'],
   s6p: [
     'Every booking button opens Justyna\'s Google Calendar in a pop-up on the page. There are 14 of those buttons, from the top bar to the exercise at the end.',
     'You pick a slot for a free 30-minute lesson and leave your name and email. It lands in Justyna\'s calendar.',
@@ -295,7 +299,8 @@ const ld = {
                 {T.s5rows.map(([k, v]) => <div><dt>{k}</dt><dd set:html={P(v)} /></div>)}
               </dl>
             </div>
-            <figure class="two-shot">
+            <div class="two-shot det-r">
+            <figure>
               <div class="loop frame-l" data-loop data-d={`${dir}/zadanie.mp4`} data-m={`${dir}/zadanie-m.mp4`}>
                 <picture>
                   <source media="(max-width: 700px)" srcset={`${dir}/zadanie-m-poster.webp`} width="780" height="1328" />
@@ -305,6 +310,11 @@ const ld = {
               </div>
               <figcaption set:html={P(T.zadanieCap)} />
             </figure>
+            <figure class="frame mem">
+              <img src={`${dir}/mem-faq.webp`} width="1760" height="1186" loading="lazy" decoding="async" alt={T.memAlt} />
+              <figcaption set:html={P(T.memCap)} />
+            </figure>
+            </div>
           </div>
           <div class="wrap">
             <figure class="wide frame">
@@ -517,8 +527,8 @@ const ld = {
   .name .g { position: relative; font-family: 'AntonCase', 'Arial Narrow', sans-serif; font-size: clamp(96px, 15.5vw, 264px); line-height: .92; letter-spacing: -.005em; }
   .name .pa { font-family: 'AlfaCase', Georgia, serif; font-size: clamp(31px, 5.05vw, 86px); line-height: 1.05; margin-top: clamp(2px, .5vw, 8px); white-space: nowrap; }
   /* Dymek z faktem: kształt i kolor dymka „Hello!” ze strony Justyny, przyczepiony do litery M. Wejście: wyskakuje od ogonka. */
-  .bub { position: absolute; left: 86%; bottom: 62%; width: max-content; padding: .2em .42em .22em; background: var(--yellow); color: var(--ink); border-radius: 50%;
-    font-family: 'AlfaCase', Georgia, serif; font-size: .25em; line-height: 1; letter-spacing: 0; transform: rotate(-8deg); transform-origin: 12% 100%; white-space: nowrap; }
+  .bub { position: absolute; left: 86%; bottom: 62%; width: max-content; padding: .42em .8em .46em; background: var(--yellow); color: var(--ink); border-radius: 50%;
+    font-family: 'AlfaCase', Georgia, serif; font-size: .17em; line-height: 1; letter-spacing: 0; transform: rotate(-8deg); transform-origin: 12% 100%; white-space: nowrap; }
   .bub::after { content: ''; position: absolute; left: 14%; bottom: -24%; width: 30%; height: 46%; background: var(--yellow); clip-path: polygon(8% 0, 100% 0, 0 100%); }
   .bub span { position: relative; z-index: 1; display: block; transform: skewX(-6deg); }
   @media (prefers-reduced-motion: no-preference) {
@@ -577,6 +587,8 @@ const ld = {
   .det .two { align-items: center; }
   .det .two-txt { grid-column: 1 / span 6; }
   .det .two-shot { grid-column: 7 / -1; }
+  .det-r { display: grid; gap: var(--in); }
+  .mem img { display: block; width: 100%; height: auto; }
   @media (min-width: 701px) { .det .loop { aspect-ratio: 1920 / 878; } } /* kadr samej sekcji zadania, bez stopki */
   .case .wide { margin-top: var(--sec); }
 
