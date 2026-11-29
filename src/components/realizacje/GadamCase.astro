@@ -265,7 +265,7 @@ const ld = {
               <h2 id="s3-h" set:html={H(T.s3h)} />
               <p class="lead" set:html={P(T.s3p)} />
             </div>
-            <ol class="vers-l" aria-labelledby="s3-h">
+            <ol class="vers-l" role="list" aria-labelledby="s3-h">
               {T.wersje.map(([f, n, o], i) => (
                 <li class:list={[f === 'a3' && 'won']} style={`--i: ${i}`} data-in>
                   <img src={`${dir}/wersja-${f}.webp`} width="960" height="600" loading="lazy" decoding="async" alt={T.wersjaAlt(n, o)} />
@@ -283,7 +283,7 @@ const ld = {
             <p class="lead" set:html={P(T.s4p)} />
           </div>
           <div class="wrap">
-            <ul class="pasy" aria-label={T.pasyLabel}>
+            <ul class="pasy" role="list" aria-label={T.pasyLabel}>
               {T.pasy.map((p, i) => (
                 <li class={`pas pas-${p.k}`} style={`--i: ${i}`} data-in>
                   <p class="pas-n">{p.n}</p>
@@ -333,7 +333,7 @@ const ld = {
             <figure class="wide frame">
               <picture>
                 <source media="(max-width: 700px)" srcset={`${dir}/tel-opinie.webp`} width="1170" height="1992" />
-                <img src={`${dir}/opinie-1440.webp`} width="1942" height="800" loading="lazy" decoding="async" alt={T.opinieAlt} />
+                <img src={`${dir}/opinie-1440.webp`} width="1900" height="800" loading="lazy" decoding="async" alt={T.opinieAlt} />
               </picture>
               <figcaption set:html={P(T.opinieCap)} />
             </figure>
@@ -363,7 +363,7 @@ const ld = {
               <h2 id="s7-h" set:html={H(T.s7h)} />
               {T.s7p.map((t) => <p class="lead" set:html={P(t)} />)}
             </div>
-            <ul class="ph-l" tabindex="0" aria-label={T.s7k}>
+            <ul class="ph-l" role="list" tabindex="0" aria-label={T.s7k}>
               {T.tel.map(([f, cap, alt], i) => (
                 <li style={`--i: ${i}`} data-in>
                   <figure>
@@ -451,6 +451,8 @@ const ld = {
     near.observe(el); seen.observe(el);
   });
   still.addEventListener('change', () => loops.forEach((el) => { if (still.matches) unload(el); else near.observe(el); }));
+  // obrót telefonu albo zmiana szerokości okna przez próg 700 px: źródło i plakat wczytują się od nowa dla nowego układu (recenzja Codexa 29.11)
+  narrow.addEventListener('change', () => loops.forEach((el) => { if (el.dataset.loaded) { unload(el); near.observe(el); } }));
 
   // Wejścia (pasy rysunków, wersje, telefony): klasa .js-in włącza stan początkowy, .is-in go zdejmuje. Bez JS wszystko stoi od razu.
   const root = document.querySelector('.case');
