@@ -73,18 +73,17 @@ const T = pl ? {
   jakP: 'Niżej, w „Jak uczę”, trzy karty na cały ekran nakładają się jedna na drugą przy przewijaniu.',
   jakAlt: 'Nagranie sekcji „Jak uczę”: żółta karta „Mówisz od pierwszej minuty”, na nią wjeżdża niebieska „Plan pod Twoje cele”, potem zielona „Wiem, jak to jest się uczyć”, każda z rysunkiem Justyny.',
   jakCap: '„Jak uczę”: trzy karty przy przewijaniu.',
-  s5k: 'Szczegóły', s5h: ['Opinie jako wiadomości,', 'zadanie z jednym słowem', 'i *mem* w FAQ.'],
-  s5rows: [
-    ['Opinie', '8 opinii uczniów w dymkach, jak wiadomości. Angielskie mają przycisk „Zobacz tłumaczenie”.'],
-    ['Zadanie', '„I ___ English.” Odwiedzający wybiera słowo, Justyna odpowiada w dymku, a pod spodem jest przycisk do kalendarza.'],
-    ['Mem', 'Pod pytaniem „Jak szybko zobaczę efekty?” w FAQ jest schowany mem z psami.'],
-  ] as [string, string][],
+  s5k: 'Szczegóły', s5h: ['Trzy szczegóły *z bliska.*'],
+  det: [
+    { id: 'opinie', h: ['*Opinie* jako', 'wiadomości.'], p: '8 opinii uczniów w dymkach, jak wiadomości. Angielskie mają przycisk „Zobacz tłumaczenie”.' },
+    { id: 'mem', h: ['*Mem* schowany', 'w FAQ.'], p: 'Pod pytaniem „Jak szybko zobaczę efekty?” czekają dwa psy: „Ty przed pierwszą lekcją” i „Ty po dwóch latach”.' },
+    { id: 'zadanie', h: ['Zadanie z *jednym*', 'słowem.'], p: '„I ___ English.” Odwiedzający wybiera słowo, Justyna odpowiada w dymku, a pod spodem jest przycisk do kalendarza.' },
+  ] as { id: string; h: string[]; p: string }[],
   zadanieAlt: 'Nagranie zadania na końcu strony: zdanie „I ___ English.” i trzy słowa do wyboru, po kliknięciu złego i dobrego słowa rysowana Justyna odpowiada w dymku.',
-  zadanieCap: 'Zadanie na końcu strony: wybór słowa i odpowiedź Justyny.',
+  zadanieCap: 'Zadanie na końcu strony.',
   memAlt: 'Otwarte pytanie z FAQ „Jak szybko zobaczę efekty?”: pod odpowiedzią dwa rysunki psów, mały płaczący z podpisem „Ty przed pierwszą lekcją” i wielki umięśniony z podpisem „Ty po dwóch latach”.',
-  memCap: 'Mem pod pytaniem z FAQ.',
   opinieAlt: 'Opinie uczniów na stronie w kolorowych dymkach, niebieskim i żółtym. Imiona pod dymkami ukryte.',
-  opinieCap: 'Opinie w dymkach. Imiona uczniów ukryłem na zrzucie.',
+  opinieCap: 'Imiona uczniów ukryłem na zrzucie.',
   s6k: 'Zapis', s6h: ['Lekcję *próbną*', 'umawia się', 'bez wychodzenia', 'ze strony.'],
   s6p: [
     'Każdy przycisk zapisu otwiera kalendarz Google Justyny w okienku na stronie. Takich miejsc jest 14, od paska u góry po zadanie na końcu.',
@@ -148,18 +147,17 @@ const T = pl ? {
   jakP: 'Further down, in “Jak uczę” (How I teach), three full-screen cards stack on top of each other as you scroll.',
   jakAlt: 'Screen recording of the “Jak uczę” (How I teach) section, in Polish: a yellow card, then a blue one sliding over it, then a green one, each with a drawing of Justyna.',
   jakCap: '“How I teach”: three cards stack as you scroll.',
-  s5k: 'Details', s5h: ['Reviews as messages,', 'a one-word exercise', 'and a *meme* in the FAQ.'],
-  s5rows: [
-    ['Reviews', 'Eight student reviews in speech bubbles, like text messages. The English ones have a “Zobacz tłumaczenie” (See translation) button.'],
-    ['Exercise', '“I ___ English.” You pick a word, Justyna answers in a speech bubble, and the booking button sits right below.'],
-    ['Meme', 'Under “How soon will I see results?” in the FAQ, there\'s a hidden dog meme.'],
-  ] as [string, string][],
+  s5k: 'Details', s5h: ['Three details, *up close.*'],
+  det: [
+    { id: 'opinie', h: ['*Reviews* as', 'messages.'], p: 'Eight student reviews in speech bubbles, like text messages. The English ones have a “Zobacz tłumaczenie” (See translation) button.' },
+    { id: 'mem', h: ['A *meme* hidden', 'in the FAQ.'], p: 'Under “How soon will I see results?” two dogs are waiting: “You before your first lesson” and “You after two years”.' },
+    { id: 'zadanie', h: ['A *one-word*', 'exercise.'], p: '“I ___ English.” You pick a word, Justyna answers in a speech bubble, and the booking button sits right below.' },
+  ] as { id: string; h: string[]; p: string }[],
   zadanieAlt: 'Screen recording of the exercise at the end of the page: the sentence “I ___ English.” with three words to choose from. After a wrong and then a right pick, the drawn Justyna answers in a speech bubble.',
-  zadanieCap: 'The exercise at the end of the page: pick a word, get Justyna\'s answer.',
+  zadanieCap: 'The exercise at the end of the page.',
   memAlt: 'An open FAQ item, in Polish, “How soon will I see results?”: under the answer, two drawn dogs, a small crying one captioned “You before your first lesson” and a huge muscular one captioned “You after two years”.',
-  memCap: 'The meme under an FAQ question: “You before your first lesson” and “You after two years”.',
   opinieAlt: 'Student reviews on the site, in Polish, in colorful speech bubbles, blue and yellow. The names under the bubbles are hidden.',
-  opinieCap: 'Reviews in speech bubbles. I hid the students\' names in this screenshot.',
+  opinieCap: 'I hid the students\' names in this screenshot.',
   s6k: 'Booking', s6h: ['Book a *trial* lesson', 'without leaving', 'the page.'],
   s6p: [
     'Every booking button opens Justyna\'s Google Calendar in a pop-up on the page. There are 14 of those buttons, from the top bar to the exercise at the end.',
@@ -289,42 +287,47 @@ const ld = {
           </div>
         </section>
 
-        <!-- 4. Szczegóły na żółci: wiersze obok nagrania zadania, pod nimi opinie na całą szerokość. -->
+        <!-- 4. Szczegóły na żółci: nagłówek, pod nim trzy wiersze. Każdy wiersz to jeden szczegół: własny nagłówek, jedno zdanie i JEDEN obraz, strony na zmianę. -->
         <section class="yellow det" data-tone="light" data-logo="flat" aria-labelledby="s5-h">
-          <div class="wrap two">
-            <div class="two-txt">
-              <p class="kicker">{T.s5k}</p>
-              <h2 id="s5-h" set:html={H(T.s5h)} />
-              <dl class="rows rows-ink">
-                {T.s5rows.map(([k, v]) => <div><dt>{k}</dt><dd set:html={P(v)} /></div>)}
-              </dl>
-            </div>
-            <div class="two-shot det-r">
-            <figure>
-              <div class="loop frame-l" data-loop data-d={`${dir}/zadanie.mp4`} data-m={`${dir}/zadanie-m.mp4`}>
-                <picture>
-                  <source media="(max-width: 700px)" srcset={`${dir}/zadanie-m-poster.webp`} width="780" height="1328" />
-                  <img src={`${dir}/zadanie-poster.webp`} width="1920" height="878" loading="lazy" decoding="async" alt={T.zadanieAlt} />
-                </picture>
-                <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-              </div>
-              <figcaption set:html={P(T.zadanieCap)} />
-            </figure>
-            <figure class="frame mem">
-              <img src={`${dir}/mem-faq.webp`} width="1760" height="1186" loading="lazy" decoding="async" alt={T.memAlt} />
-              <figcaption set:html={P(T.memCap)} />
-            </figure>
-            </div>
-          </div>
           <div class="wrap">
-            <figure class="wide frame">
-              <picture>
-                <source media="(max-width: 700px)" srcset={`${dir}/tel-opinie.webp`} width="1170" height="1992" />
-                <img src={`${dir}/opinie-1440.webp`} width="1900" height="800" loading="lazy" decoding="async" alt={T.opinieAlt} />
-              </picture>
-              <figcaption set:html={P(T.opinieCap)} />
-            </figure>
+            <p class="kicker">{T.s5k}</p>
+            <h2 id="s5-h" set:html={H(T.s5h)} />
           </div>
+          {T.det.map((d, i) => (
+            <div class:list={['wrap', 'two', 'det-row', i % 2 === 1 && 'two-r']}>
+              <div class="two-txt">
+                <p class="det-n" aria-hidden="true">{`0${i + 1}`}</p>
+                <h3 set:html={H(d.h)} />
+                <p class="lead" set:html={P(d.p)} />
+              </div>
+              {d.id === 'opinie' && (
+                <figure class="two-shot frame">
+                  <picture>
+                    <source media="(max-width: 700px)" srcset={`${dir}/tel-opinie.webp`} width="1170" height="1992" />
+                    <img src={`${dir}/opinie-1440.webp`} width="1900" height="800" loading="lazy" decoding="async" alt={T.opinieAlt} />
+                  </picture>
+                  <figcaption set:html={P(T.opinieCap)} />
+                </figure>
+              )}
+              {d.id === 'mem' && (
+                <figure class="two-shot frame">
+                  <img src={`${dir}/mem-faq.webp`} width="1760" height="1186" loading="lazy" decoding="async" alt={T.memAlt} />
+                </figure>
+              )}
+              {d.id === 'zadanie' && (
+                <figure class="two-shot">
+                  <div class="loop frame-l" data-loop data-d={`${dir}/zadanie.mp4`} data-m={`${dir}/zadanie-m.mp4`}>
+                    <picture>
+                      <source media="(max-width: 700px)" srcset={`${dir}/zadanie-m-poster.webp`} width="780" height="1328" />
+                      <img src={`${dir}/zadanie-poster.webp`} width="1920" height="878" loading="lazy" decoding="async" alt={T.zadanieAlt} />
+                    </picture>
+                    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                  </div>
+                  <figcaption set:html={P(T.zadanieCap)} />
+                </figure>
+              )}
+            </div>
+          ))}
         </section>
 
         <!-- 5. Zapis na pomarańczu: tekst z lewej, z prawej całe okienko z kalendarzem Google. -->
@@ -492,7 +495,7 @@ const ld = {
 
   /* Typografia: nagłówki Anton wersalikami, jedno słowo w Alfa Slab One (em), tekst DM Sans. */
   h2 { font-family: 'AntonCase', 'Arial Narrow', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(38px, 5.6vw, 92px); line-height: 1.06; letter-spacing: .005em; text-wrap: balance; }
-  .case :global(h2 em) { font-family: 'AlfaCase', Georgia, serif; font-style: normal; font-size: .8em; letter-spacing: 0; }
+  .case :global(:is(h2, h3) em) { font-family: 'AlfaCase', Georgia, serif; font-style: normal; font-size: .8em; letter-spacing: 0; }
   .case :global(.ln) { display: block; }
   .cream h2 { color: var(--pop); }
   .kicker { font-family: 'AntonCase', sans-serif; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px !important; }
@@ -581,16 +584,17 @@ const ld = {
   .jak-shot { grid-column: 1 / -1; }
 
   /* 4. Szczegóły */
-  .rows-ink { max-width: none; }
-  .rows-ink > div { padding: 16px 0; }
-  .rows-ink dd { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; }
-  .det .two { align-items: center; }
-  .det .two-txt { grid-column: 1 / span 6; }
-  .det .two-shot { grid-column: 7 / -1; }
-  .det-r { display: grid; gap: var(--in); }
-  .mem img { display: block; width: 100%; height: auto; }
+  .det-row { margin-top: clamp(56px, 7vw, 120px); align-items: center; }
+  .det > .wrap:first-child .kicker { margin-bottom: 16px; }
+  .det .two-txt { gap: 14px; }
+  .det .two-txt { grid-column: 1 / span 5; }
+  .det .two-shot { grid-column: 6 / -1; }
+  .det .two-r .two-txt { grid-column: 8 / -1; grid-row: 1; }
+  .det .two-r .two-shot { grid-column: 1 / span 7; grid-row: 1; }
+  .det h3 { font-family: 'AntonCase', 'Arial Narrow', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(30px, 3.7vw, 62px); line-height: 1.06; letter-spacing: .005em; text-wrap: balance; }
+  .det-n { font-family: 'AlfaCase', Georgia, serif; font-size: clamp(18px, 1.6vw, 26px); line-height: 1; }
+  .det .frame img { display: block; width: 100%; height: auto; }
   @media (min-width: 701px) { .det .loop { aspect-ratio: 1920 / 878; } } /* kadr samej sekcji zadania, bez stopki */
-  .case .wide { margin-top: var(--sec); }
 
   /* 5. Zapis */
   .book .two { align-items: start; }
@@ -641,7 +645,7 @@ const ld = {
   @media (max-width: 1100px) { .rows-big { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 900px) {
     .open-in, .two, .head, .jak, .ph { grid-template-columns: minmax(0, 1fr); }
-    .open-in > *, .two > *, .head > *, .jak > *, .ph > *, .two-r .two-txt, .two-r .two-shot, .start .two-txt, .start .two-shot, .det .two-txt, .det .two-shot, .head > div, .head > .lead, .book .two-txt, .book .two-shot { grid-column: 1 / -1; grid-row: auto; }
+    .open-in > *, .two > *, .head > *, .jak > *, .ph > *, .two-r .two-txt, .two-r .two-shot, .start .two-txt, .start .two-shot, .det .two-txt, .det .two-shot, .det .two-r .two-txt, .det .two-r .two-shot, .head > div, .head > .lead, .book .two-txt, .book .two-shot { grid-column: 1 / -1; grid-row: auto; }
     .two, .ph, .head { row-gap: var(--in); }
     .head > .lead { justify-self: start; padding-bottom: 0; }
     .open-shot { transform: none; }
@@ -657,7 +661,7 @@ const ld = {
     .case :global(.ln) { display: inline; }
     h2 { font-size: clamp(36px, 11vw, 56px); }
     .end h2 { font-size: clamp(38px, 11.5vw, 60px); }
-    .case :is(.open-shot, .two-shot, .jak-shot, .wide) { margin-inline: calc(var(--gutter) * -1); }
+    .case :is(.open-shot, .two-shot, .jak-shot) { margin-inline: calc(var(--gutter) * -1); }
     .frame img, .book-shot img, .frame-l, .open-shot .loop, .jak-shot .loop { border-radius: 0; border-inline: 0; }
     .loop { aspect-ratio: 780 / 1328; }
     figcaption { padding-inline: var(--gutter); }
