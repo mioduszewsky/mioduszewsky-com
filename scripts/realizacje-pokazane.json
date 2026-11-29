@@ -115,6 +115,7 @@
           "elementy": [
             "NAZWA_FIRMY",
             "IMIE",
+            "NAZWISKO",
             "ZDJECIE",
             "WYNIK_LICZBOWY"
           ]
@@ -128,6 +129,7 @@
           "elementy": [
             "NAZWA_FIRMY",
             "IMIE",
+            "NAZWISKO",
             "ZDJECIE",
             "WYNIK_LICZBOWY"
           ]
