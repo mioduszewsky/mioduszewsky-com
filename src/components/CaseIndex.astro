@@ -26,6 +26,7 @@ import heroEskapizm from '../assets/realizacje/hero-eskapizm.webp';
 // więc w spoczynku obraz w karcie przesuwa się w prawo (heroLeft, patrz .card[data-hero-left] w stylach).
 import heroIgor from '../assets/realizacje/hero-igor.webp';
 import heroCannversity from '../assets/realizacje/hero-cannversity.webp';
+import heroGadam from '../assets/realizacje/hero-gadam.webp';
 
 interface Props { locale: 'pl' | 'en' }
 const { locale } = Astro.props;
@@ -62,6 +63,7 @@ const cases = [
   { slug: 'eskapizm', name: T.nameEskapizm, img: heroEskapizm, alt: pl ? 'Hero strony eskapizm: Kolejny wieczór na planowaniu podróży do Azji? Laptop na biurku w złotej godzinie.' : 'eskapizm homepage hero, in Polish: another evening spent planning a trip to Asia? A laptop on a desk at golden hour.' },
   { slug: 'igor-grabowski', name: 'Igor Grabowski', heroLeft: true, img: heroIgor, alt: pl ? 'Pierwszy ekran strony kolekcji Igora Grabowskiego: po najechaniu na Prace pojawia się praca z kolekcji.' : "First screen of Igor Grabowski's collection site: hovering Works brings up a piece from the collection." },
   { slug: 'cannversity', name: 'Cannversity', img: heroCannversity, alt: pl ? 'Hero strony Cannversity: Od pomysłu do produktu. W branży konopnej.' : 'Cannversity homepage hero, in Polish: from idea to product, in the cannabis industry.' },
+  { slug: 'gadam-po-angielsku', name: 'Gadam po angielsku', img: heroGadam, alt: pl ? 'Pierwszy ekran gadampoangielsku.pl: pomarańczowe tło, napis „Gadam po angielsku” i żółty dymek z powitaniem.' : 'First screen of gadampoangielsku.pl, in Polish: an orange background, “Gadam po angielsku” (I speak English) and a yellow speech bubble with a greeting.' },
 ].filter((c) => caseOrder.some((o) => o.slug === c.slug && o.locales.includes(locale))).sort((a, b) => order(a.slug) - order(b.slug)).map((c) => ({ ...c, href: hasCase(c.slug) ? `${T.base}${c.slug}/` : undefined }));
 
 const n = cases.length;

@@ -208,4 +208,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mioduszewsky.com/work/glassstone/" />
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://mioduszewsky.com/work/gadam-po-angielsku/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mioduszewsky.com/work/gadam-po-angielsku/" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://mioduszewsky.com/pl/realizacje/gadam-po-angielsku/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mioduszewsky.com/work/gadam-po-angielsku/" />
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mioduszewsky.com/pl/realizacje/gadam-po-angielsku/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mioduszewsky.com/work/gadam-po-angielsku/" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://mioduszewsky.com/pl/realizacje/gadam-po-angielsku/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mioduszewsky.com/work/gadam-po-angielsku/" />
+    <priority>0.7</priority>
+  </url>
 </urlset>
